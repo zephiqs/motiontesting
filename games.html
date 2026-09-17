@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion Education - Lessons</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #000000;
+    font-family: 'Space Grotesk', sans-serif;
+    color: #EDEDED;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .topbar-search {
+    flex: 1 1 220px;
+    min-width: 160px;
+    max-width: 420px;
+    margin-left: auto;
+  }
+
+  .topbar-search input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 10px 16px;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border 0.2s ease, background 0.2s ease;
+  }
+
+  .topbar-search input::placeholder { color: #8A8A8A; }
+
+  .topbar-search input:focus {
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #D5D5D5;
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .back-link:hover {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+  }
+
+  /* ===== Game grid ===== */
+  .grid-wrap {
+    padding: 24px 18px 140px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .grid-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #fff;
+    margin: 0 0 14px 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .game-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .game-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #6A6A6A;
+    overflow: hidden;
+  }
+
+  .game-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .game-name {
+    padding: 10px 12px 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #EDEDED;
+  }
+
+  .empty-state {
+    color: #8A8A8A;
+    text-align: center;
+    padding: 40px 16px;
+    font-size: 0.95rem;
+  }
+
+  /* ===== Dock (matches home.html) ===== */
+  .dock {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(20,20,20,0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 20;
+  }
+
+  .dock-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #EDEDED;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .dock-btn svg { width: 20px; height: 20px; }
+
+  .dock-btn:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .dock-btn.primary {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.6);
+    box-shadow: 0 0 18px rgba(255,255,255,0.3);
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="home.html">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Home
+    </a>
+
+    <div class="topbar-search">
+      <input id="searchInput" type="text" placeholder="Search games" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <div class="grid-title">All Games</div>
+    <div class="grid" id="gameGrid">
+      <!-- One block per game. Copy/paste this block and edit the
+           href, image src, and name for each game you add. -->
+      <a class="game-card" href="games/game-1/index.html">
+        <div class="game-thumb"><img src="images/game-1.png" alt="Game One"></div>
+        <div class="game-name">Game One</div>
+      </a>
+
+      <a class="game-card" href="games/game-2/index.html">
+        <div class="game-thumb"><img src="images/game-2.png" alt="Game Two"></div>
+        <div class="game-name">Game Two</div>
+      </a>
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none;">No games match your search.</div>
+  </div>
+
+  <div class="dock">
+    <a class="dock-btn" href="achievements.html" aria-label="Achievements">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>
+        <path d="M7 6H4a2 2 0 0 0 0 4h1M17 6h3a2 2 0 0 1 0 4h-1"/>
+      </svg>
+    </a>
+    <a class="dock-btn primary" href="games.html" aria-label="Games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="12" rx="4"/>
+        <path d="M7 11v4M5 13h4M15.5 13h.01M18.5 11h.01"/>
+      </svg>
+    </a>
+    <a class="dock-btn" href="settings.html" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </a>
+    <a class="dock-btn" href="proxy.html" aria-label="Proxy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9 12 2"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    // ---------- Search filter (works directly on the cards above —
+    // no data file needed. Just show/hide cards whose name matches). ----------
+    const emptyState = document.getElementById('emptyState');
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const term = e.target.value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.game-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const name = card.querySelector('.game-name').textContent.toLowerCase();
+        const match = name.includes(term);
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
