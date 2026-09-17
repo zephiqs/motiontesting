@@ -91,42 +91,6 @@
     gap: 10px;
   }
 
-  .streak-popup {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(20, 20, 20, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 999px;
-    padding: 0.45rem 0.7rem 0.45rem 0.9rem;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8rem;
-    color: #e5e5e5;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    pointer-events: none;
-  }
-
-  .streak-popup.show {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .streak-close {
-    background: none;
-    border: none;
-    color: #999;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 2px 2px 2px 6px;
-  }
-
   .recent-popup {
     display: flex;
     flex-direction: column;
@@ -207,115 +171,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .streak-close:hover { color: #fff; }
-
-  .stat-row {
-    position: fixed;
-    bottom: 96px;
-    left: 50%;
-    transform: translate(-50%, 14px);
-    z-index: 4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.78rem;
-    color: #a8a8a8;
-    letter-spacing: 0.3px;
-    opacity: 0;
-    text-align: center;
-  }
-
-  .stat-row .line {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  body.loaded .stat-row {
-    animation: riseCentered 1.2s ease-out 1.2s forwards;
-  }
-
-  .achievement {
-    position: fixed;
-    top: 24px;
-    left: 50%;
-    transform: translate(-50%, -20px);
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    background: linear-gradient(145deg, #1c1c1c, #0a0a0a);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 14px;
-    padding: 0.8rem 1.2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    max-width: 90vw;
-  }
-
-  .achievement.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  .achievement-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #f5d98a, #b8860b);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-  }
-
-  .achievement-text {
-    color: #f5f5f5;
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  .achievement-title {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #d9b45c;
-    margin-bottom: 2px;
-  }
-
-  .achievement-name {
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .achievement-desc {
-    font-size: 0.78rem;
-    color: #b5b5b5;
-    margin-top: 1px;
-  }
-
-  .confetti-piece {
-    position: fixed;
-    top: -10px;
-    width: 8px;
-    height: 14px;
-    z-index: 25;
-    pointer-events: none;
-    opacity: 0.95;
-    animation: confettiFall linear forwards;
-  }
-
-  @keyframes confettiFall {
-    to {
-      transform: translateY(110vh) rotate(var(--spin));
-      opacity: 0;
-    }
   }
 
   .popup-overlay {
@@ -536,11 +391,7 @@
     color: #B5B5B5 !important;
   }
 
-  .stat-row { color: #B5B5B5 !important; }
-
-  .streak-popup,
   .recent-popup,
-  .achievement,
   .popup-box {
     background: rgba(20,20,20,0.9) !important;
     backdrop-filter: blur(14px) !important;
@@ -550,13 +401,11 @@
     color: #FFFFFF !important;
   }
 
-  .streak-close,
   .recent-close,
   .popup-close {
     color: #9A9A9A !important;
   }
 
-  .streak-close:hover,
   .recent-close:hover,
   .popup-close:hover {
     color: #FFFFFF !important;
@@ -569,14 +418,6 @@
   .recent-item:hover { background: rgba(255,255,255,0.1) !important; }
 
   .recent-item img { background: rgba(255,255,255,0.12) !important; }
-
-  .achievement-icon {
-    background: linear-gradient(145deg, #FFFFFF, #B0B0B0) !important;
-  }
-
-  .achievement-title { color: #FFFFFF !important; }
-  .achievement-name { color: #FFFFFF !important; }
-  .achievement-desc { color: #B5B5B5 !important; }
 
   .popup-overlay { background: rgba(0,0,0,0.65) !important; }
 
@@ -718,11 +559,6 @@
   </div>
 
   <div class="top-right-stack">
-    <div class="streak-popup" id="streakPopup">
-      🔥 <span id="streakText">0 day streak</span>
-      <button class="streak-close" id="streakClose">&times;</button>
-    </div>
-
     <div class="recent-popup" id="recentPopup">
       <div class="recent-popup-header">
         <div class="recent-popup-title">Recently Played</div>
@@ -748,15 +584,6 @@
     </div>
   </div>
   <!-- ===== END POPUP ===== -->
-
-  <div class="achievement" id="achievement">
-    <div class="achievement-icon">🏆</div>
-    <div class="achievement-text">
-      <div class="achievement-title">Achievement Unlocked</div>
-      <div class="achievement-name" id="achName"></div>
-      <div class="achievement-desc" id="achDesc"></div>
-    </div>
-  </div>
 
   <div class="fade-overlay" id="fadeOverlay"></div>
 
@@ -845,12 +672,6 @@
       playTone(520, 0.09, 0, 'square', 0.08);
     }
 
-    function playUnlockChime() {
-      playTone(660, 0.14, 0, 'triangle', 0.13);
-      playTone(880, 0.18, 0.1, 'triangle', 0.13);
-      playTone(1100, 0.22, 0.2, 'triangle', 0.13);
-    }
-
     document.querySelectorAll('.dock-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -859,100 +680,6 @@
         setTimeout(() => { window.location.href = href; }, 130);
       });
     });
-
-    const achievements = {
-      first_visit:       { name: "Welcome to Motion Network", desc: "Join Motion Network For The First Time" },
-      certified_gator:   { name: "Certified Gator", desc: "Join Motion Network 10 Times" },
-      ultimate_gamer:    { name: "Ultimate Gamer", desc: "Join Motion Network 50 TIMES!!! (u a real one)" },
-      achievement_hunter:{ name: "Achievement Hunter", desc: "Visit The Achievements Page" },
-      speedrunner:       { name: "Speedrunner", desc: "Visit Motion Network 3 Days In A Row" },
-      easter_egg:        { name: "Easter Egg", desc: "Click The Title 5 Times" }
-    };
-
-    const unlockedKey = 'gatorsUnlocked';
-    let unlocked = JSON.parse(localStorage.getItem(unlockedKey) || '[]');
-    const totalAchievements = Object.keys(achievements).length;
-
-    function updateStatText() {
-      document.getElementById('statText').textContent =
-        `${unlocked.length}/${totalAchievements} achievements unlocked`;
-    }
-    updateStatText();
-
-    function unlockAchievement(id) {
-      if (unlocked.includes(id)) return false;
-      unlocked.push(id);
-      localStorage.setItem(unlockedKey, JSON.stringify(unlocked));
-      updateStatText();
-      return true;
-    }
-
-    function burstConfetti() {
-      const colors = ['#f5d98a', '#b8860b', '#ffffff', '#c9a66b', '#e8c07d'];
-      const count = 40;
-      for (let i = 0; i < count; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        const left = Math.random() * 100;
-        const duration = 2.2 + Math.random() * 1.3;
-        const delay = Math.random() * 0.3;
-        const spin = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360);
-        piece.style.left = left + 'vw';
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.setProperty('--spin', spin + 'deg');
-        piece.style.animationDuration = duration + 's';
-        piece.style.animationDelay = delay + 's';
-        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), (duration + delay) * 1000 + 200);
-      }
-    }
-
-    function showAchievementToast(id) {
-      const a = achievements[id];
-      if (!a) return;
-      document.getElementById('achName').textContent = a.name;
-      document.getElementById('achDesc').textContent = a.desc;
-      const achEl = document.getElementById('achievement');
-      achEl.classList.add('show');
-      burstConfetti();
-      playUnlockChime();
-      clearTimeout(achEl._hideTimer);
-      achEl._hideTimer = setTimeout(() => achEl.classList.remove('show'), 5000);
-    }
-
-    function queueToasts(ids, gapMs) {
-      ids.forEach((id, i) => {
-        setTimeout(() => showAchievementToast(id), i * gapMs);
-      });
-    }
-
-    // visit count
-    let visits = parseInt(localStorage.getItem('gatorsVisits') || '0', 10) + 1;
-    localStorage.setItem('gatorsVisits', visits);
-
-    // day streak (for Speedrunner)
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const lastVisitStr = localStorage.getItem('gatorsLastVisitDate');
-    let streak = parseInt(localStorage.getItem('gatorsStreak') || '0', 10);
-
-    if (lastVisitStr !== todayStr) {
-      const oneDay = 24 * 60 * 60 * 1000;
-      const wasYesterday = lastVisitStr &&
-        (new Date(todayStr) - new Date(lastVisitStr)) === oneDay;
-      streak = wasYesterday ? streak + 1 : 1;
-      localStorage.setItem('gatorsStreak', streak);
-      localStorage.setItem('gatorsLastVisitDate', todayStr);
-    }
-
-    document.getElementById('streakText').textContent = streak + ' day streak';
-
-    const newlyUnlocked = [];
-
-    if (visits >= 1 && unlockAchievement('first_visit')) newlyUnlocked.push('first_visit');
-    if (visits >= 10 && unlockAchievement('certified_gator')) newlyUnlocked.push('certified_gator');
-    if (visits >= 50 && unlockAchievement('ultimate_gamer')) newlyUnlocked.push('ultimate_gamer');
-    if (streak >= 3 && unlockAchievement('speedrunner')) newlyUnlocked.push('speedrunner');
 
     let revealed = false;
 
@@ -972,20 +699,10 @@
       if (currentPopupText !== dismissedText) {
         document.getElementById('popupOverlay').classList.add('show');
       }
-
-      if (newlyUnlocked.length) {
-        setTimeout(() => queueToasts(newlyUnlocked, 5400), 400);
-      }
-
-      document.getElementById('streakPopup').classList.add('show');
     }
 
     window.addEventListener('load', () => {
       requestAnimationFrame(() => requestAnimationFrame(revealSite));
-    });
-
-    document.getElementById('streakClose').addEventListener('click', () => {
-      document.getElementById('streakPopup').classList.remove('show');
     });
 
     document.getElementById('recentClose').addEventListener('click', () => {
@@ -1053,22 +770,7 @@
       }
     });
 
-    // Easter egg: tap/click the title 5 times within 3 seconds
-    let titleClicks = 0;
-    let titleClickTimer = null;
-    document.getElementById('titleLogo').addEventListener('click', () => {
-      titleClicks++;
-      clearTimeout(titleClickTimer);
-      titleClickTimer = setTimeout(() => { titleClicks = 0; }, 3000);
 
-      if (titleClicks >= 5) {
-        titleClicks = 0;
-        clearTimeout(titleClickTimer);
-        if (unlockAchievement('easter_egg')) {
-          showAchievementToast('easter_egg');
-        }
-      }
-    });
   </script>
 </body>
 </html>
