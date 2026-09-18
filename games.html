@@ -78,7 +78,7 @@
 
   /* ===== Game grid ===== */
   .grid-wrap {
-    padding: 24px 18px 140px;
+    padding: 24px 18px 60px;
     max-width: 1100px;
     margin: 0 auto;
   }
@@ -146,51 +146,6 @@
     padding: 40px 16px;
     font-size: 0.95rem;
   }
-
-  /* ===== Dock (matches home.html) ===== */
-  .dock {
-    position: fixed;
-    bottom: 18px;
-    left: 50%;
-    transform: translate(-50%, 0);
-    display: flex;
-    gap: 10px;
-    padding: 10px;
-    background: rgba(20,20,20,0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    z-index: 20;
-  }
-
-  .dock-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #EDEDED;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-
-  .dock-btn svg { width: 20px; height: 20px; }
-
-  .dock-btn:hover {
-    background: rgba(255,255,255,0.14);
-    border-color: rgba(255,255,255,0.5);
-  }
-
-  .dock-btn.primary {
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.6);
-    box-shadow: 0 0 18px rgba(255,255,255,0.3);
-  }
 </style>
 </head>
 <body>
@@ -224,31 +179,6 @@
       </a>
     </div>
     <div class="empty-state" id="emptyState" style="display:none;">No games match your search.</div>
-  </div>
-
-  <div class="dock">
-    <a class="dock-btn" href="achievements.html" aria-label="Achievements">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/>
-        <path d="M7 6H4a2 2 0 0 0 0 4h1M17 6h3a2 2 0 0 1 0 4h-1"/>
-      </svg>
-    </a>
-    <a class="dock-btn primary" href="games.html" aria-label="Games">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="7" width="20" height="12" rx="4"/>
-        <path d="M7 11v4M5 13h4M15.5 13h.01M18.5 11h.01"/>
-      </svg>
-    </a>
-    <a class="dock-btn" href="settings.html" aria-label="Settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </a>
-    <a class="dock-btn" href="proxy.html" aria-label="Proxy">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9 12 2"/>
-      </svg>
-    </a>
   </div>
 
   <script>
