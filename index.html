@@ -76,100 +76,6 @@
     animation: rise 1.2s ease-out 0.2s forwards;
   }
 
-  .top-right-stack {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 6;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-  }
-
-  .recent-popup {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    background: rgba(20, 20, 20, 0.9);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 16px;
-    padding: 0.7rem 0.8rem;
-    width: 200px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 20px rgba(255,255,255,0.06);
-    color: #FFFFFF;
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    pointer-events: none;
-  }
-
-  .recent-popup.show {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .recent-popup-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .recent-popup-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #B5B5B5;
-  }
-
-  .recent-close {
-    background: none;
-    border: none;
-    color: #9A9A9A;
-    font-size: 1rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0 0 0 6px;
-  }
-
-  .recent-close:hover { color: #FFFFFF; }
-
-  .recent-item {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    text-decoration: none;
-    color: #EDEDED;
-    border-radius: 10px;
-    padding: 4px;
-    transition: background 0.2s ease;
-  }
-
-  .recent-item:hover {
-    background: rgba(255,255,255,0.1);
-  }
-
-  .recent-item img {
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    object-fit: cover;
-    background: rgba(255,255,255,0.12);
-    flex-shrink: 0;
-  }
-
-  .recent-item span {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.8rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .popup-overlay {
     position: fixed;
     inset: 0;
@@ -421,16 +327,6 @@
     </div>
   </div>
 
-  <div class="top-right-stack">
-    <div class="recent-popup" id="recentPopup">
-      <div class="recent-popup-header">
-        <div class="recent-popup-title">Recently Played</div>
-        <button class="recent-close" id="recentClose">&times;</button>
-      </div>
-      <div id="recentList"></div>
-    </div>
-  </div>
-
   <!-- ===== POPUP: edit the title/message below, freely ===== -->
   <div class="popup-overlay" id="popupOverlay">
     <div class="popup-box">
@@ -561,55 +457,6 @@
     window.addEventListener('load', () => {
       requestAnimationFrame(() => requestAnimationFrame(revealSite));
     });
-
-    document.getElementById('recentClose').addEventListener('click', () => {
-      document.getElementById('recentPopup').classList.remove('show');
-    });
-
-    (function loadRecentlyPlayed() {
-      const recent = JSON.parse(localStorage.getItem('gatorsRecentlyPlayed') || '[]');
-      if (!recent.length) return;
-
-      const shown = recent.slice(0, 4);
-      const list = document.getElementById('recentList');
-
-      function render(items) {
-        list.innerHTML = '';
-        items.forEach(game => {
-          const a = document.createElement('a');
-          a.className = 'recent-item';
-          a.href = 'games.html?play=' + encodeURIComponent(game.id);
-          const img = document.createElement('img');
-          img.src = game.imgSrc || '';
-          const span = document.createElement('span');
-          span.textContent = game.name;
-          a.appendChild(img);
-          a.appendChild(span);
-          list.appendChild(a);
-        });
-        document.getElementById('recentPopup').classList.add('show');
-      }
-
-      const hasTokens = shown.some(g => g.image_token);
-      if (!hasTokens) {
-        render(shown);
-        return;
-      }
-
-      const luminScript = document.createElement('script');
-      luminScript.src = 'https://cdn.jsdelivr.net/gh/luminsdk/script@latest/lumin.min.js';
-      luminScript.onload = () => {
-        Lumin.init({ headless: true }).then(() => {
-          Promise.all(shown.map(g =>
-            g.image_token
-              ? Lumin.getImageUrl(g.image_token).then(src => ({ ...g, imgSrc: src })).catch(() => g)
-              : Promise.resolve(g)
-          )).then(render);
-        }).catch(() => render(shown));
-      };
-      luminScript.onerror = () => render(shown);
-      document.head.appendChild(luminScript);
-    })();
 
     document.getElementById('popupClose').addEventListener('click', () => {
       document.getElementById('popupOverlay').classList.remove('show');
