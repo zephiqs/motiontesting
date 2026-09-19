@@ -159,7 +159,8 @@
     opacity: 0;
   }
 
-  h1 {
+  h1,
+  #titleLogo {
     cursor: pointer;
     font-family: 'Fredoka', sans-serif;
     font-weight: 700;
@@ -454,9 +455,19 @@
       }
     }
 
-    window.addEventListener('load', () => {
+    // Reveal as soon as the DOM is ready (don't wait on the background
+    // gif or any other slow resource to finish loading).
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => requestAnimationFrame(revealSite));
+      });
+    } else {
       requestAnimationFrame(() => requestAnimationFrame(revealSite));
-    });
+    }
+
+    // Backup triggers in case the one above ever gets skipped.
+    window.addEventListener('load', revealSite);
+    setTimeout(revealSite, 2000);
 
     document.getElementById('popupClose').addEventListener('click', () => {
       document.getElementById('popupOverlay').classList.remove('show');
