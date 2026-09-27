@@ -42,6 +42,9 @@
     font-weight:600;
     text-shadow:0 2px 12px rgba(0,0,0,.45);
     margin:0;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 1s ease, transform 1s ease;
   }
   #lock .time{
     color:var(--text-light);
@@ -49,7 +52,17 @@
     font-weight:400;
     text-shadow:0 2px 10px rgba(0,0,0,.4);
     margin-top:.5rem;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity 1s ease .25s, transform 1s ease .25s;
+  }
+  #lock.text-in .greeting,
+  #lock.text-in .time{
     opacity:.9;
+    transform:translateY(0);
+  }
+  #lock.text-in .greeting{
+    opacity:1;
   }
   #lock.hide{
     opacity:0;
@@ -101,33 +114,107 @@
   .tile.games{background:var(--tile-games);}
   .tile.settings{background:var(--tile-settings);}
   .tile.browser{background:var(--tile-browser);}
+
+  /* ---------- Loading screen ---------- */
+  #app{
+    opacity:0;
+    transition:opacity 1s ease;
+  }
+  #app.show{
+    opacity:1;
+  }
+  #loading{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.4rem;
+    transition:opacity .8s ease;
+  }
+  #loading.hide{
+    opacity:0;
+    pointer-events:none;
+  }
+  .spinner{
+    width:48px;
+    height:48px;
+    border:4px solid rgba(255,255,255,.2);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{
+    to{transform:rotate(360deg);}
+  }
+  #loading-message{
+    color:#fff;
+    font-size:1rem;
+    font-weight:500;
+    opacity:.85;
+    text-align:center;
+    padding:0 1.5rem;
+  }
 </style>
 </head>
 <body>
 
-  <div id="lock" class="screen">
-    <p class="greeting" id="greeting">Good Morning</p>
-    <p class="time" id="time">00:00</p>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p id="loading-message"></p>
   </div>
 
-  <div id="desktop" class="screen">
-    <div class="apps">
-      <a class="app" href="games.html">
-        <div class="tile games"></div>
-        <span class="label">Games</span>
-      </a>
-      <a class="app" href="settings.html">
-        <div class="tile settings"></div>
-        <span class="label">Settings</span>
-      </a>
-      <a class="app" href="https://motionbrowser.vercel.app" target="_blank" rel="noopener">
-        <div class="tile browser"></div>
-        <span class="label">Browser</span>
-      </a>
+  <div id="app">
+    <div id="lock" class="screen">
+      <p class="greeting" id="greeting">Good Morning</p>
+      <p class="time" id="time">00:00</p>
+    </div>
+
+    <div id="desktop" class="screen">
+      <div class="apps">
+        <a class="app" href="games.html">
+          <div class="tile games"></div>
+          <span class="label">Games</span>
+        </a>
+        <a class="app" href="settings.html">
+          <div class="tile settings"></div>
+          <span class="label">Settings</span>
+        </a>
+        <a class="app" href="https://motionbrowser.vercel.app" target="_blank" rel="noopener">
+          <div class="tile browser"></div>
+          <span class="label">Browser</span>
+        </a>
+      </div>
     </div>
   </div>
 
 <script>
+  const loadingMessages = [
+    "Loading your games...",
+    "Warming up the pixels...",
+    "Waking up the servers...",
+    "Shuffling the game library...",
+    "Polishing the buttons...",
+    "Almost there...",
+    "Grabbing your wallpaper...",
+    "Booting up..."
+  ];
+  document.getElementById("loading-message").textContent =
+    loadingMessages[Math.floor(Math.random() * loadingMessages.length)];
+
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      document.getElementById("loading").classList.add("hide");
+      document.getElementById("app").classList.add("show");
+      setTimeout(function(){
+        document.getElementById("lock").classList.add("text-in");
+      }, 400);
+    }, 1800);
+  });
+
   function updateClock(){
     const now = new Date();
     const hours24 = now.getHours();
